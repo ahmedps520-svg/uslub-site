@@ -412,7 +412,6 @@ html[dir="rtl"] .hero__meta { right: auto; left: var(--gut); }
 .num__tip { font-family: 'Jost', 'Zain', sans-serif; font-size: .7rem; font-weight: 500; letter-spacing: .12em; color: var(--bronze-ink); opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .4s var(--ease); }
 .num:hover .num__v, .num:focus-visible .num__v { border-color: var(--bronze); }
 .num:hover .num__tip, .num:focus-visible .num__tip, .num.is-copied .num__tip { opacity: 1; transform: none; }
-.tcell__note { font-size: .88rem; color: var(--ink-3); }
 
 /* ==========================================================
    ABOUT
