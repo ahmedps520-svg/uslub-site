@@ -589,12 +589,11 @@
       pjs.forEach(function (li) { li.hidden = shown.indexOf(li) < 0; li.classList.remove('is-lead', 'is-wide2', 'is-wide3'); });
       shown.forEach(function (li, i) {
         var lead = !i, end = i === n - 1, ph = $('.pj__ph', li), ln = $('.pj__ln', li);
-        if (innerWidth > 760 && (lead || (end && n % 3 === 2)) && ln.src.indexOf('-ll.') < 0) ln.src = ln.src.replace('-l.', '-ll.');   // large cards: full-size drawing
         li.classList.toggle('is-lead', lead);
         li.classList.toggle('is-wide3', end && n % 3 === 2);
         li.classList.toggle('is-wide2', end && n % 2 === 0);
         li.style.setProperty('--d', innerWidth > 760 ? (i % 3) * .14 + 's' : '0s');
-        if (ph.srcset) ph.sizes = '(max-width: 760px) 84vw, (max-width: 960px) ' + (lead ? '92vw' : '50vw') + ', ' + (lead || (end && n % 3 === 2) ? '66vw' : '34vw');
+        if (ph.srcset) ln.sizes = ph.sizes = '(max-width: 760px) 116vw, (max-width: 960px) ' + (lead ? '92vw' : '50vw') + ', ' + (lead || (end && n % 3 === 2) ? '66vw' : '34vw');
       });
       pjOf.textContent = two(n);
     };
