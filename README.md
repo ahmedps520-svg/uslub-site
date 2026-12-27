@@ -9,3 +9,13 @@ The public website of Uslub Al-Umran Engineering Consultancy, served by GitHub P
 - Plain HTML, CSS and JavaScript, no build step. Notes on the design, content sources and the assistant are in the
   `Uslub` repository's README. Bump `?v=` in `index.html` when `style.css` or `main.js` changes.
 - The page still carries `noindex`. Remove that line once the domain is live and checked, so Google can list it.
+
+## Project album (`#projects`)
+
+- 17 designs chosen from the company portfolio (`assets/uslub-portfolio.pdf`, the original file, 77 pages). Names, places
+  and areas are copied from it; the register under the album lists all 57 projects in it (three unnamed villa designs on
+  page 58 and the interior pictures on pages 59 to 61 are not counted).
+- Each card is an `<li class="pj">` in `index.html`. `data-pics` names its files in `assets/projects/`: `c1.webp` (full),
+  `c1-s.webp` (680 px), `c1-l.webp` / `c1-ll.webp` (the line drawing, small / full size), `c1-2.webp`… (more pictures).
+  The viewer is filled from the card, so text is written once, in Arabic with `data-en` for English.
+- To replace the PDF, keep the file name and update the page count and size written next to it.
