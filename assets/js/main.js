@@ -570,14 +570,18 @@
   if (album) {
     var pjs = $$('.pj', album), shown = pjs.slice(), pjAt = $('#pjAt'), pjBar = $('#pjBar'), pjOf = $('#pjOf');
     var two = function (n) { return ('0' + n).slice(-2); };
-    // a card is revealed once its picture is ready, so the scan line never uncovers an empty frame
+    // Chrome never starts a lazy image that is fully clipped, and these stay clipped until revealed: so start them here, a screen early
+    var pjNear = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { pjNear.unobserve(e.target); $('.pj__ph', e.target).loading = 'eager'; } });
+    }, { rootMargin: '900px 500px' });
+    // a card is revealed once its picture is ready, so the scan line never uncovers an empty frame; after 3 s it is revealed anyway
     var pjIo = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
         var li = e.target, ph = $('.pj__ph', li), on = function () { li.classList.add('in'); };
-        pjIo.unobserve(li);
+        pjIo.unobserve(li); ph.loading = 'eager';
         if (ph.complete) on();
-        else { ph.addEventListener('load', on, { once: true }); ph.addEventListener('error', on, { once: true }); }
+        else { ph.addEventListener('load', on, { once: true }); ph.addEventListener('error', on, { once: true }); setTimeout(on, 3000); }
       });
     }, { threshold: .2 });
     var layAlbum = function () {   // the first card leads; the last one widens when it would leave a gap
@@ -618,7 +622,7 @@
       });
     });
     layAlbum(); albumPos();
-    pjs.forEach(function (li) { pjIo.observe(li); });
+    pjs.forEach(function (li) { pjNear.observe(li); pjIo.observe(li); });
 
     // viewer
     var pv = $('#pv'), pvPic = $('#pvPic'), pvPh = $('#pvPh'), pvLn = $('#pvLn'), pvThumbs = $('#pvThumbs'), pvInfo = $('#pvInfo'), pvStage = $('#pvStage');
